@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Venue Booking</title>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    /* General */
+    body {
+      scroll-behavior: smooth;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+      height: 95vh;
+      color: white;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+
+    /* Search Box */
+    .search-box {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+      margin-top: 30px;
+    }
+
+    /* Cards */
+    .hall-card {
+      border: none;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border-radius: 15px;
+    }
+    .hall-card img {
+      height: 230px;
+      object-fit: cover;
+      transition: all 0.4s ease;
+    }
+    .hall-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .hall-card:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Category Boxes */
+    .category-box {
+      background: #fff;
+      border-radius: 15px;
+      padding: 30px 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+    }
+    .category-box:hover {
+      transform: translateY(-5px);
+      background: #fffbf0;
+    }
+
+    /* Gallery */
+    .gallery img {
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Testimonials */
+    .testimonial {
+      background: #fff;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(90deg, #ff7b00, #ffb300);
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    /* Footer */
+    footer {
+      background: #222;
+      color: #bbb;
+      text-align: center;
+      padding: 25px 0;
+    }
+    a{
+      text-decoration: none;
+      color:black ;
+    }
+   
+  #bridal-groom-wear .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  #bridal-groom-wear .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  }
+
+  #bridal-groom-wear .img-container {
+    width: 100%;
+    height: 230px; /* consistent image height */
+    overflow: hidden;
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+  }
+
+  #bridal-groom-wear .img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ensures perfect aspect ratio */
+    transition: transform 0.4s ease;
+  }
+
+  #bridal-groom-wear .card:hover img {
+    transform: scale(1.08);
+  }
+
+  @media (max-width: 576px) {
+    #bridal-groom-wear .img-container {
+      height: 180px;
+    }
+  }
+  /* Consistent Image Container */
+  #invites-gifts .img-container {
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+  }
+
+  #invites-gifts .img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  /* Card Hover Animation */
+  #invites-gifts .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  #invites-gifts .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+  }
+
+  #invites-gifts .card:hover img {
+    transform: scale(1.08);
+  }
+
+  /* Mobile Optimization */
+  @media (max-width: 576px) {
+    #invites-gifts .img-container {
+      height: 180px;
+    }
+  }
+
+
+   /* Consistent Image Container */
+  #wedding-invitation-maker .img-container {
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+  }
+
+  #wedding-invitation-maker .img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  /* Card Hover Effects */
+  #wedding-invitation-maker .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 0.75rem;
+  }
+
+  #wedding-invitation-maker .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+  }
+
+  #wedding-invitation-maker .card:hover img {
+    transform: scale(1.08);
+  }
+
+  /* Responsive Image Height */
+  @media (max-width: 576px) {
+    #wedding-invitation-maker .img-container {
+      height: 180px;
+    }
+  }
+
+
+/* Image container for consistent card layout */
+  #music-dance .img-container {
+    width: 100%;
+    height: 230px; /* fixed image height for uniform look */
+    overflow: hidden;
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+  }
+
+  #music-dance .img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ensures image fits nicely */
+    transition: transform 0.4s ease;
+  }
+
+  /* Card hover animation */
+  #music-dance .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 0.75rem;
+  }
+
+  #music-dance .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+  }
+
+  #music-dance .card:hover img {
+    transform: scale(1.08);
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 576px) {
+    #music-dance .img-container {
+      height: 180px;
+    }
+  }
+
+  /* Gallery styling */
+.gallery-card {
+  height: 220px;
+  overflow: hidden;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.gallery-card:hover img {
+  transform: scale(1.1);
+}
+
+@media (max-width: 576px) {
+  .gallery-card {
+    height: 180px;
+  }
+}
+
+/* Consistent card image height */
+.img-container {
+  height: 200px;
+  overflow: hidden;
+}
+
+.img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+/* Hover zoom effect */
+.card:hover img {
+  transform: scale(1.08);
+}
+
+/* Card hover lift */
+.card:hover {
+  transform: translateY(-5px);
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Mobile image height adjustment */
+@media (max-width: 576px) {
+  .img-container {
+    height: 160px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-warning" href="#">Venue</a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a href="#categories" class="nav-link">Categories</a></li>
+
+          <li class="nav-item"><a href="#halls" class="nav-link">Venues</a></li>
+          <li class="nav-item"><a href="#gallery" class="nav-link">Gallery</a></li>
+          <li class="nav-item"><a href="#reviews" class="nav-link">Reviews</a></li>
+          <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <a href="#book" class="btn btn-warning ms-3">Book Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Find Your Dream Function Hall</h1>
+      <p class="lead mb-4">Book top-rated venues for weddings, parties, and corporate events in just minutes.</p>
+
+      <div class="search-box">
+        <div class="row g-2">
+          <div class="col-md-3">
+            <input type="text" class="form-control" placeholder="Enter City">
+          </div>
+          <div class="col-md-2">
+            <input type="date" class="form-control">
+          </div>
+          <div class="col-md-2">
+            <input type="time" class="form-control">
+          </div>
+          <div class="col-md-2">
+            <select class="form-select">
+              <option>Guests</option>
+              <option>0-100</option>
+              <option>100-300</option>
+              <option>300+</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <select class="form-select">
+              <option>Event Type</option>
+              <option>Wedding</option>
+              <option>Birthday</option>
+              <option>Corporate</option>
+              <option>Engagement</option>
+            </select>
+          </div>
+          <div class="col-md-1">
+            <button class="btn btn-warning w-100"><i class="bi bi-search"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section id="categories" class="py-5 bg-light">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-4">Book for Every Occasion</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="category-box">
+            <i class="bi bi-heart-fill fs-1 text-warning"></i>
+            <h5 class="mt-3"><a href="weddingfunction.html">Weddings</a></h5>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="category-box">
+            <i class="bi bi-cake2-fill fs-1 text-warning"></i>
+            <h5 class="mt-3"><a href="birthdayfunction.html">Birthdays</a></h5>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="category-box">
+            <i class="bi bi-people-fill fs-1 text-warning"></i>
+            <h5 class="mt-3"><a href="corporate_event.html">Corporate Events</a></h5>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="category-box">
+            <i class="bi bi-stars fs-1 text-warning"></i>
+            <h5 class="mt-3"><a href="weddingfunction.html">Engagements</a></h5>
+          </div>
+        </div>
+         <div class="col-md-4">
+          <div class="category-box">
+            <i class="bi bi-stars fs-1 text-warning"></i>
+            <h5 class="mt-3"><a href="weddingfunction.html">Reception</a></h5>
+          </div>
+         </div>
+
+          <div class="col-md-4">
+          <div class="category-box">
+            <i class="bi bi-stars fs-1 text-warning"></i>
+            <h5 class="mt-3"><a href="weddingfunction.html">Dothi/half saree function</a></h5>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Extended Categories -->
+  <section id="extended-categories" class="py-5">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-5">Explore by Venue Type</h2>
+      <div class="row g-4">
+        <div class="col-md-2 col-6">
+          <div class="category-box">
+            <i class="bi bi-building-fill-check fs-1 text-warning"></i>
+            <h6 class="mt-3"><a href="Wedding_hall.html">Wedding Halls</a></h6>
+          </div>
+        </div>
+        <div class="col-md-2 col-6">
+          <div class="category-box">
+            <i class="bi bi-buildings-fill fs-1 text-warning"></i>
+            <h6 class="mt-3"><a href="banquet_hall.html">Banquet Halls</a></h6>
+          </div>
+        </div>
+        <div class="col-md-2 col-6">
+          <div class="category-box">
+            <i class="bi bi-tree-fill fs-1 text-warning"></i>
+            <h6 class="mt-3"><a href="party_lawn.html">Party Lawns</a></h6>
+          </div>
+        </div>
+        <div class="col-md-2 col-6">
+          <div class="category-box">
+            <i class="bi bi-house-heart-fill fs-1 text-warning"></i>
+            <h6 class="mt-3"><a href="resorts.html">Resorts</a></h6>
+          </div>
+        </div>
+        <div class="col-md-2 col-6">
+          <div class="category-box">
+            <i class="bi bi-gem fs-1 text-warning"></i>
+            <h6 class="mt-3"><a href="5star_venu.html">5-Star Venues</a></h6>
+          </div>
+        </div>
+        <div class="col-md-2 col-6">
+          <div class="category-box">
+            <i class="bi bi-sunrise-fill fs-1 text-warning"></i>
+            <h6 class="mt-3"><a href="outdoor_space.html">Outdoor Spaces</a></h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Wedding Categories Section -->
+<section class="py-5 bg-light" id="wedding-categories">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4 text-uppercase">Wedding Categories</h2>
+    <p class="text-muted mb-5">Explore everything you need to plan your dream wedding — from venues to decor and more.</p>
+
+    <div class="row g-4">
+      <!-- Venue -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card category-card border-0 shadow-sm h-100 d-flex flex-column">
+          <div class="img-container">
+            <img loading="lazy" src="https://media.istockphoto.com/id/471906412/photo/beautiful-table-setting-for-an-wedding-reception-or-an-event.jpg?s=612x612&w=0&k=20&c=knlIBspy-ZKuQV7bUVr_eclJmyC24ShNAva_Jh9Rwfc=" alt="Wedding Venue">
+          </div>
+          <div class="card-body mt-auto text-center">
+            <h6 class="fw-semibold mb-0">Venues</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photographers -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card category-card border-0 shadow-sm h-100 d-flex flex-column">
+          <div class="img-container">
+            <img loading="lazy" src="https://images.pexels.com/photos/1264210/pexels-photo-1264210.jpeg?cs=srgb&dl=pexels-andre-furtado-43594-1264210.jpg&fm=jpg" alt="Photographers">
+          </div>
+          <div class="card-body mt-auto text-center">
+            <h6 class="fw-semibold mb-0">Photographers</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Makeup Artists -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card category-card border-0 shadow-sm h-100 d-flex flex-column">
+          <div class="img-container">
+            <img loading="lazy" src="https://images.pexels.com/photos/2808556/pexels-photo-2808556.jpeg?cs=srgb&dl=pexels-skgphotography-2808556.jpg&fm=jpg" alt="Bridal Makeup">
+          </div>
+          <div class="card-body mt-auto text-center">
+            <h6 class="fw-semibold mb-0">Bridal Makeup</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decorators -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card category-card border-0 shadow-sm h-100 d-flex flex-column">
+          <div class="img-container">
+            <img loading="lazy" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTquP0BUZTxx9LYnqnnETln1u602umvAjVvIA&s" alt="Decorators">
+          </div>
+          <div class="card-body mt-auto text-center">
+            <h6 class="fw-semibold mb-0">Decorators</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Caterers -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card category-card border-0 shadow-sm h-100 d-flex flex-column">
+          <div class="img-container">
+            <img loading="lazy" src="https://media.istockphoto.com/id/650655146/photo/catering-food-wedding-event-table.jpg?s=612x612&w=0&k=20&c=ATGYgW8bM_559jJ5aUNO4HlJqpkOWUmNNMMflx5kajo=" alt="Caterers">
+          </div>
+          <div class="card-body mt-auto text-center">
+            <h6 class="fw-semibold mb-0">Caterers</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mehendi Artists -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card category-card border-0 shadow-sm h-100 d-flex flex-column">
+          <div class="img-container">
+            <img loading="lazy" src="https://media.weddingz.in/images/240d8953cb5d25c0ba168ecb31952032/top-10-bridal-mehndi-artists-in-mumbai-known-for-their-exquisite-bridal-henna-designs.jpg" alt="Mehendi Artists">
+          </div>
+          <div class="card-body mt-auto text-center">
+            <h6 class="fw-semibold mb-0">Mehendi Artists</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jewellery -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card category-card border-0 shadow-sm h-100 d-flex flex-column">
+          <div class="img-container">
+            <img loading="lazy" src="https://blog.kundanmalajewels.com/wp-content/uploads/2025/05/Gold-Temple-Jewellery-Designs.webp" alt="Jewellery">
+          </div>
+          <div class="card-body mt-auto text-center">
+            <h6 class="fw-semibold mb-0">Jewellery</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bridal Wear -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card category-card border-0 shadow-sm h-100 d-flex flex-column">
+          <div class="img-container">
+            <img loading="lazy" src="https://png.pngtree.com/thumb_back/fh260/background/20240522/pngtree-traditional-indian-pakistani-bridal-with-heavy-makeup-and-jewelry-image_15809099.jpg" alt="Bridal Wear">
+          </div>
+          <div class="card-body mt-auto text-center">
+            <h6 class="fw-semibold mb-0">Bridal Wear</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Planning & Decors -->
+<!-- <section id="planning-decors" class="py-5">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-5">Planning & Decors</h2>
+    <p class="text-muted mb-5">Make your event unforgettable with expert planning, stunning decors, and theme designs.</p>
+    <div class="row g-4">
+      <div class="col-md-3 col-6">
+        <div class="category-box">
+          <i class="bi bi-flower1 fs-1 text-warning"></i>
+          <h6 class="mt-3">Decorators</h6>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="category-box">
+          <i class="bi bi-lightning-fill fs-1 text-warning"></i>
+          <h6 class="mt-3">Lighting & Effects</h6>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="category-box">
+          <i class="bi bi-star fs-1 text-warning"></i>
+          <h6 class="mt-3">Theme Setup</h6>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="category-box">
+          <i class="bi bi-droplet-fill fs-1 text-warning"></i>
+          <h6 class="mt-3">Floral Arrangements</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+
+
+<!-- Food & Catering Section -->
+<section id="food-catering" class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4">Food & Catering</h2>
+    <p class="text-muted mb-5">
+      Delicious food options curated by top caterers to make your event memorable.
+    </p>
+
+    <div class="row g-4">
+      <!-- Caterers -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+          <div class="img-container">
+            <img
+              src="https://images.pexels.com/photos/587741/pexels-photo-587741.jpeg"
+              class="card-img-top"
+              alt="Caterers"
+            />
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Caterers</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desserts -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+          <div class="img-container">
+            <img
+              src="https://burst.shopifycdn.com/photos/berry-cheesecake.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+              class="card-img-top"
+              alt="Desserts"
+            />
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Desserts</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beverages -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+          <div class="img-container">
+            <img
+              src="https://w0.peakpx.com/wallpaper/734/763/HD-wallpaper-cocktails-apple-bar-colors-beautiful-beverage-lemon-fruit-alcohol-graphy-nice-cool-ice-bottles-cups.jpg"
+              class="card-img-top"
+              alt="Beverages"
+            />
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Beverages</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specialty Foods -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+          <div class="img-container">
+            <img
+              src="https://media.istockphoto.com/id/922783734/photo/assorted-indian-recipes-food-various.jpg?s=612x612&w=0&k=20&c=p8DepvymWfC5j7c6En2UsQ6sUM794SQMwceeBW3yQ9M="
+              class="card-img-top"
+              alt="Specialty Foods"
+            />
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Specialty Foods</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!-- Pre-Wedding Shoot Section -->
+<section id="pre-wedding-shoot" class="py-5">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4">Pre-Wedding Shoot</h2>
+    <p class="text-muted mb-5">Capture your special moments at stunning locations with professional photographers.</p>
+
+    <div class="row g-4">
+      <!-- Photographer -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+          <img src="https://thumbs.dreamstime.com/b/silhouette-photographer-silhouette-photographer-tripod-young-man-taking-photo-his-camera-night-city-102158803.jpg" class="card-img-top rounded-top" alt="Photographers">
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Photographers</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Outdoor Locations -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+          <img src="https://www.shutterstock.com/image-photo/palm-tree-garden-nature-outdoor-260nw-771823363.jpg" class="card-img-top rounded-top" alt="Outdoor Locations">
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Outdoor Locations</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Studio Shoot -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+          <img src="https://images.unsplash.com/photo-1542281286-9e0a16bb7366?auto=format&fit=crop&w=800&q=80" class="card-img-top rounded-top" alt="Studio Shoot">
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Studio Shoot</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Destination Shoot -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+          <img src="https://content.jdmagicbox.com/comp/nagpur/e2/0712px712.x712.201226111929.v9e2/catalogue/the-shoot-destination-nagpur-nagpur-photo-studios-1nlzum6pmt.jpg" class="card-img-top rounded-top" alt="Destination Shoot">
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Destination Shoot</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Bridal & Groom Wear Section -->
+<section id="bridal-groom-wear" class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4">Bridal & Groom Wear</h2>
+    <p class="text-muted mb-5">Discover elegant bridal and groom outfits for your special day from top designers.</p>
+
+    <div class="row g-4 justify-content-center">
+      <!-- Bridal Wear -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+          <div class="img-container">
+            <img src="https://e1.pxfuel.com/desktop-wallpaper/145/553/desktop-wallpaper-top-50-most-stunning-beautiful-bridal-lehangas-wedding-dress.jpg" 
+                 class="card-img-top" alt="Bridal Wear">
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Bridal Wear</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Groom Wear -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+          <div class="img-container">
+            <img src="https://image.wedmegood.com/resized/720X/uploads/member/105330/1748850911_IMG_6165_1_.jpeg?crop=5,612,2036,1145" 
+                 class="card-img-top" alt="Groom Wear">
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Groom Wear</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accessories -->
+      <!-- <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+          <div class="img-container">
+            <img src="https://www.shutterstock.com/image-photo/top-view-female-fashion-accessories-260nw-320195168.jpg" 
+                 class="card-img-top" alt="Accessories">
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Accessories</h6>
+          </div>
+        </div>
+      </div>-->
+
+      <!-- Shoes 
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+          <div class="img-container">
+            <img src="https://images.unsplash.com/photo-1695073621086-aa692bc32a3d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8bmlrZSUyMHNob2V8ZW58MHx8MHx8fDA%3D" 
+                 class="card-img-top" alt="Shoes">
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Shoes</h6>
+          </div>
+        </div>
+      </div> -->
+    </div>
+  </div>
+</section>
+
+
+<!-- Music & Dance Section -->
+<!-- Music & Dance Section -->
+<section id="music-dance" class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4">Music & Dance</h2>
+    <p class="text-muted mb-5">
+      Make your wedding unforgettable with professional DJs, choreographers, and entertainment experts.
+    </p>
+
+    <div class="row g-4 justify-content-center">
+      <!-- DJs -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+          <div class="img-container">
+            <img
+              src="https://t3.ftcdn.net/jpg/01/10/11/00/360_F_110110063_4kxHX5YKcqrKqFz9udsaqmjkTCoOhKHc.jpg"
+              class="card-img-top"
+              alt="DJs"
+            />
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">DJs</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sangeet Choreographer -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+          <div class="img-container">
+            <img
+              src="https://dancezonebyvineet.com/wp-content/uploads/2021/02/banner-1.jpg"
+              class="card-img-top"
+              alt="Sangeet Choreographer"
+            />
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Sangeet Choreographer</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wedding Entertainment -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+          <div class="img-container">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbxPCDz3cdphv4-PU53U98uIJ5tsFTFfqSUQ&s"
+              class="card-img-top"
+              alt="Wedding Entertainment"
+            />
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Wedding Entertainment</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dance Performances -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+          <div class="img-container">
+            <img
+              src="https://images.squarespace-cdn.com/content/v1/59566d23d482e91cad320fd9/1594769041482-3MWOXDLN9BKWO9GJO7IE/18+ron+mckinney_3748.jpg"
+              class="card-img-top"
+              alt="Dance Performances"
+            />
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Dance Performances</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Invites & Gifts Section -->
+<section id="invites-gifts" class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4">Invites & Gifts</h2>
+    <p class="text-muted mb-5">Everything you need to send beautiful invites and thoughtful gifts to your guests.</p>
+
+    <div class="row g-4 justify-content-center">
+      <!-- Invitations -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+          <div class="img-container">
+            <img src="https://w0.peakpx.com/wallpaper/118/944/HD-wallpaper-wedding-invitation-rings-special-days-invitation-flowers-white-wedding-card.jpg" 
+                 class="card-img-top" alt="Invitations">
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Invitations</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Favors -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+          <div class="img-container">
+            <img src="https://thumbs.dreamstime.com/b/christmas-presents-7452444.jpg" 
+                 class="card-img-top" alt="Favors">
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Favors</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trousseau Packers -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+          <div class="img-container">
+            <img src="https://5.imimg.com/data5/ANDROID/Default/2025/2/492117885/ZG/OW/WC/141875793/product-jpeg-500x500.jpg" 
+                 class="card-img-top" alt="Trousseau Packers">
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Trousseau Packers</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Invitation Gifts -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+          <div class="img-container">
+            <img src="https://www.chocovira.in/wp-content/uploads/2021/08/Wedding-invitation-hamper-chocolate-boxes.jpeg" 
+                 class="card-img-top" alt="Invitation Gifts">
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Invitation Gifts</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mehndi Favors -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+          <div class="img-container">
+            <img src="https://i.pinimg.com/236x/bb/6e/bb/bb6ebbea45a2dc53886774445f0b5c45.jpg" 
+                 class="card-img-top" alt="Mehndi Favors">
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Mehndi Favors</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!-- Function Invitation Maker Section -->
+<section id="wedding-invitation-maker" class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4">Function Invitation Maker</h2>
+    <p class="text-muted mb-5">Create beautiful function invitations with ready-to-use designs and templates.</p>
+
+    <div class="row g-4 justify-content-center">
+      <!-- Wedding Card Designs -->
+      <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+          <div class="img-container">
+            <img src="https://media.istockphoto.com/id/1412718411/vector/wedding-invitation-with-autumn-flowers-and-leaves-in-red-yellow-warm-and-golden-colours-with.jpg?s=612x612&w=0&k=20&c=Amb7kuEZHQ3v5cRaGPx4gXV6auEvTvAtSiXzI3u3Hlc=" 
+                 class="card-img-top" alt="Wedding Card Designs">
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Wedding Card Designs</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Invitation Video Templates -->
+      <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+          <div class="img-container">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxPn65jw-7kD4q8Fxjg3AStGX5FD_Yq6mGTQ&s" 
+                 class="card-img-top" alt="Invitation Video Templates">
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Invitation Video Templates</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Save the Date Templates -->
+      <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+          <div class="img-container">
+            <img src="https://t3.ftcdn.net/jpg/06/09/86/42/360_F_609864262_rPZ1PUVU7tiRq2ftx5ex87hfMfd05JvA.jpg" 
+                 class="card-img-top" alt="Save the Date Templates">
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Save the Date Templates</h6>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wedding Invitation Maker -->
+      <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+          <div class="img-container">
+            <img src="https://play-lh.googleusercontent.com/-xbx4Eabs4fxwE7iD9InySC0Z1K6P3ipQqPvBlP7a_I7bksa3cDZoRTvvcQD7Q8YXcWI" 
+                 class="card-img-top" alt="Wedding Invitation Maker">
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold mb-0">Wedding Invitation Maker</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!-- Popular Venues -->
+<section id="popular-venues" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5 fw-bold">Popular Venues</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card hall-card">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" class="card-img-top">
+          <div class="card-body">
+            <h5>Royal Grandeur</h5>
+            <p class="text-muted">Mumbai • Capacity: 600 guests</p>
+            <p>Elegant interiors with modern amenities for weddings & parties.</p>
+            <button class="btn btn-outline-warning w-100">View Details</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card hall-card">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" class="card-img-top">
+          <div class="card-body">
+            <h5>Sunset Lawn</h5>
+            <p class="text-muted">Goa • Capacity: 400 guests</p>
+            <p>Perfect outdoor venue with sea view and ambient lighting.</p>
+            <button class="btn btn-outline-warning w-100">View Details</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card hall-card">
+          <img src="https://content.jdmagicbox.com/v2/comp/guntur/g6/9999px863.x863.240405133100.f8g6/catalogue/venue-banquet-hall-venugopalnagar-guntur-banquet-halls-1hlsJkdC27.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5>Crystal Palace</h5>
+            <p class="text-muted">Delhi • Capacity: 350 guests</p>
+            <p>Grand banquet hall with exquisite decor and premium services.</p>
+            <button class="btn btn-outline-warning w-100">View Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Venues -->
+  <section id="halls" class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-5 fw-bold">Top Featured Venues</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card hall-card">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80">
+            <div class="card-body">
+              <h5>Grand Royal Palace</h5>
+              <p class="text-muted">Chennai • Capacity: 500 guests</p>
+              <p>Luxurious interiors, premium catering, and decoration services.</p>
+              <button class="btn btn-outline-warning w-100">View Details</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card hall-card">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80">
+            <div class="card-body">
+              <h5>Golden Lawn Venue</h5>
+              <p class="text-muted">Hyderabad • Capacity: 800 guests</p>
+              <p>Open-air venue with stunning decor and lighting setup.</p>
+              <button class="btn btn-outline-warning w-100">View Details</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card hall-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeYfZOFIjhsUQ8jYAvsg29PXr5xbq026Meng&s">
+            <div class="card-body">
+              <h5>Crystal Banquet</h5>
+              <p class="text-muted">Bangalore • Capacity: 300 guests</p>
+              <p>Modern ambiance, high-quality sound system & buffet area.</p>
+              <button class="btn btn-outline-warning w-100">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+<section id="gallery" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5 fw-bold">Venue Gallery</h2>
+    <div class="row g-4">
+      <!-- Image 1 -->
+      <div class="col-6 col-md-3">
+        <div class="gallery-card">
+          <img src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&fit=crop&w=600&q=80" 
+               alt="Venue Image 1" 
+               class="img-fluid rounded shadow-sm" 
+               data-bs-toggle="modal" 
+               data-bs-target="#imgModal">
+        </div>
+      </div>
+
+      <!-- Image 2 -->
+      <div class="col-6 col-md-3">
+        <div class="gallery-card">
+          <img src="https://media.istockphoto.com/id/1184628725/photo/3d-wedding-reception-background-illustration.jpg?s=612x612&w=0&k=20&c=XpFfBNDKM99vaK0N0QkvkvDFNRWIRmJNTkP6qDJbSI8=" 
+               alt="Venue Image 2" 
+               class="img-fluid rounded shadow-sm" 
+               data-bs-toggle="modal" 
+               data-bs-target="#imgModal">
+        </div>
+      </div>
+
+      <!-- Image 3 -->
+      <div class="col-6 col-md-3">
+        <div class="gallery-card">
+          <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=600&q=80" 
+               alt="Venue Image 3" 
+               class="img-fluid rounded shadow-sm" 
+               data-bs-toggle="modal" 
+               data-bs-target="#imgModal">
+        </div>
+      </div>
+
+      <!-- Image 4 -->
+      <div class="col-6 col-md-3">
+        <div class="gallery-card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTk_aUtRCOQ2EbH0KAWE6bkUxouPNxOOMJc5g&s" 
+               alt="Venue Image 4" 
+               class="img-fluid rounded shadow-sm" 
+               data-bs-toggle="modal" 
+               data-bs-target="#imgModal">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Testimonials -->
+  <section id="reviews" class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-5 fw-bold">Happy Clients</h2>
+      <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active text-center">
+            <div class="testimonial mx-auto w-75">
+              <i class="bi bi-quote display-4 text-warning"></i>
+              <p>"Booking through EliteVenue was a breeze! The hall was perfect and staff were great."</p>
+              <h6 class="mt-3">– Meena Raj</h6>
+            </div>
+          </div>
+          <div class="carousel-item text-center">
+            <div class="testimonial mx-auto w-75">
+              <i class="bi bi-quote display-4 text-warning"></i>
+              <p>"Our engagement party looked stunning. Highly recommend EliteVenue!"</p>
+              <h6 class="mt-3">– Arjun Kumar</h6>
+            </div>
+          </div>
+          <div class="carousel-item text-center">
+            <div class="testimonial mx-auto w-75">
+              <i class="bi bi-quote display-4 text-warning"></i>
+              <p>"Loved the easy interface and fast confirmation. Truly professional."</p>
+              <h6 class="mt-3">– Pooja Menon</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-5 bg-light">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-4">About Venue</h2>
+      <p class="lead mx-auto w-75">Venue is your one-stop solution for booking the best function halls across India. We partner with verified venues to offer a seamless experience, complete with instant booking, transparent pricing, and professional event support.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="book" class="cta-section">
+    <div class="container">
+      <h2 class="fw-bold mb-3">Start Planning Your Dream Event</h2>
+      <p class="lead mb-4">Discover, compare, and book premium venues today.</p>
+      <a href="#contact" class="btn btn-dark btn-lg">Contact Us</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <p>© 2025 Venue. All Rights Reserved.</p>
+    <p><i class="bi bi-envelope"></i> support@venue.com | <i class="bi bi-telephone"></i> +91 98765 43210</p>
+  </footer>
+
+  <!-- Modal for Gallery -->
+  <div class="modal fade" id="imgModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content bg-transparent border-0">
+        <img src="" id="modalImage" class="img-fluid rounded">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const galleryImages = document.querySelectorAll('.gallery img');
+    const modalImage = document.getElementById('modalImage');
+    galleryImages.forEach(img => {
+      img.addEventListener('click', () => {
+        modalImage.src = img.src;
+      });
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

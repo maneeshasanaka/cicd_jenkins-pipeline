@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Venue & Decor | Engagement Events | Elite Venue Booking</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f9fa;
+      scroll-behavior: smooth;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(to right, rgba(0,0,0,0.6), rgba(0,0,0,0.3)),
+      url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      height: 80vh;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin: 10px auto 0;
+    }
+
+    /* Venue Cards */
+    .venue-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      height: 330px;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .venue-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease, filter 0.4s ease;
+      filter: brightness(70%);
+    }
+    .venue-card:hover img {
+      transform: scale(1.1);
+      filter: brightness(50%);
+    }
+    .venue-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+      color: #fff;
+    }
+    .venue-overlay h5 {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    /* Gallery */
+    .gallery img {
+      border-radius: 10px;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.4s ease, box-shadow 0.3s ease;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(135deg, #d63384, #fd7e14);
+      color: #fff;
+      padding: 70px 20px;
+      text-align: center;
+      border-radius: 15px;
+      margin: 70px auto;
+      width: 90%;
+    }
+
+    footer {
+      background: #222;
+      color: #bbb;
+      text-align: center;
+      padding: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+      .venue-card {
+        height: 250px;
+      }
+    }
+    a{
+      text-decoration: none;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1 data-aos="fade-down">Venue & Decor</h1>
+      <p data-aos="fade-up" data-aos-delay="200">
+        Elegant theme-based halls with floral and lighting arrangements — designed to make your engagement unforgettable.
+      </p>
+      <a href="#themes" class="btn btn-light mt-3 px-4 py-2" data-aos="zoom-in" data-aos-delay="300">
+        Explore Themes <i class="bi bi-arrow-down-circle ms-2"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Venue & Decor Themes -->
+  <section class="py-5" id="themes">
+    <div class="container text-center">
+      <h2 class="fw-bold text-uppercase mb-4" data-aos="fade-up">Our Venue & Decor Themes</h2>
+      <p class="text-muted mb-5" data-aos="fade-up" data-aos-delay="150">
+        From classic to contemporary — explore a wide range of engagement setups crafted with elegance and creativity.
+      </p>
+
+      <div class="row g-4">
+        <!-- Royal Theme -->
+        <div class="col-12 col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+          <div class="venue-card">
+            <img src="https://thumbs.dreamstime.com/b/beautifully-decorated-wedding-stage-golden-royal-sofa-floral-arch-elegant-chandeliers-creates-regal-ambiance-385310578.jpg" alt="Royal Theme">
+            <div class="venue-overlay">
+             <a href="engagement_royal.html"><h5>Royal Theme</h5></a> 
+              <p>Grand chandeliers, golden hues, and regal decor fit for royalty.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floral Theme -->
+        <div class="col-12 col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+          <div class="venue-card">
+            <img src="https://img.pikbest.com/backgrounds/20241225/elegant-floral-wedding-arch-setup-for-a-celebration_11296140.jpg!sw800" alt="Floral Theme">
+            <div class="venue-overlay">
+              <h5>Floral Fantasy</h5>
+              <p>Vibrant blooms and elegant drapes for a fresh and romantic atmosphere.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modern Elegant Theme -->
+        <div class="col-12 col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="300">
+          <div class="venue-card">
+            <img src="https://png.pngtree.com/thumb_back/fh260/background/20241209/pngtree-elegant-outdoor-wedding-ceremony-setup-image_16765436.jpg" alt="Modern Decor">
+            <div class="venue-overlay">
+              <h5>Modern Elegance</h5>
+              <p>Minimalist designs with a classy touch — sleek lighting and modern aesthetics.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Outdoor Garden Theme -->
+        <div class="col-12 col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="400">
+          <div class="venue-card">
+            <img src="https://png.pngtree.com/background/20250203/original/pngtree-garden-dinner-set-up-with-lights-background-picture-image_15546682.jpg" alt="Garden Theme">
+            <div class="venue-overlay">
+              <h5>Outdoor Garden</h5>
+              <p>Romantic setups amidst nature with twinkling lights and fresh blooms.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Luxury Indoor Theme -->
+        <div class="col-12 col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+          <div class="venue-card">
+            <img src="https://png.pngtree.com/thumb_back/fh260/background/20250906/pngtree-luxury-dining-room-with-elegant-chairs-formal-table-setting-sparkling-chandelier-image_18830013.webp" alt="Luxury Theme">
+            <div class="venue-overlay">
+              <h5>Luxury Indoor</h5>
+              <p>Lavish interiors with premium seating, LED panels, and elegant floral accents.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Traditional Theme -->
+        <div class="col-12 col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="600">
+          <div class="venue-card">
+            <img src="https://png.pngtree.com/background/20250606/original/pngtree-a-romantic-indoor-wedding-ceremony-backdrop-featuring-light-blue-and-white-picture-image_16625595.jpg" alt="Traditional Theme">
+            <div class="venue-overlay">
+              <h5>Traditional Bliss</h5>
+              <p>Classic Indian décor with cultural motifs, vibrant colors, and ethnic designs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="py-5 bg-light">
+    <div class="container text-center">
+      <h2 class="fw-bold text-uppercase mb-4" data-aos="fade-up">Venue Gallery</h2>
+      <p class="text-muted mb-5" data-aos="fade-up" data-aos-delay="150">A glimpse of our beautifully decorated engagement venues.</p>
+
+      <div class="row g-3 gallery">
+        <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in">
+          <img src="https://png.pngtree.com/thumb_back/fh260/background/20250822/pngtree-elegant-outdoor-wedding-setup-with-floral-arches-and-golden-drapes-for-image_18190866.webp" alt="Gallery 1" class="img-fluid">
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+          <img src="https://i.pinimg.com/736x/a1/22/ae/a122ae720fdfc46dcc640dc71eb507ed.jpg" alt="Gallery 2" class="img-fluid">
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+          <img src="https://png.pngtree.com/thumb_back/fh260/background/20250822/pngtree-elegant-outdoor-wedding-setup-with-floral-arches-and-golden-drapes-for-image_18190866.webp" alt="Gallery 3" class="img-fluid">
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+          <img src="https://i.pinimg.com/736x/a1/22/ae/a122ae720fdfc46dcc640dc71eb507ed.jpg" alt="Gallery 4" class="img-fluid">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section" data-aos="fade-up">
+    <h2 class="fw-bold mb-3">Plan Your Dream Engagement Venue</h2>
+    <p class="mb-4">Let us design a venue that reflects your style and love story. Connect with our decor experts today!</p>
+    <a href="#" class="btn btn-light px-4 py-2 fw-semibold">Book Your Venue <i class="bi bi-calendar-check ms-2"></i></a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p class="mb-0">© 2025 Elite Venue Booking | Designed with ❤️ for unforgettable celebrations</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Theme Engagement | Elite Venue Booking</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #faf7f5;
+      scroll-behavior: smooth;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.5)),
+      url('https://www.shutterstock.com/image-photo/engagementwedding-rings-hindu-marriage-260nw-1107835079.jpg') center/cover no-repeat;
+      height: 85vh;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 15px;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #f8d07b;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin: 15px auto 0;
+    }
+
+    /* Section Titles */
+    .section-title {
+      color: #8b6f39;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* Event Cards */
+    .event-card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      height: 100%;
+    }
+    .event-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    .event-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+    .card-body {
+      background: #fffaf3;
+      padding: 20px;
+    }
+    .card-body h5 {
+      color: #a67c00;
+      font-weight: 600;
+    }
+
+    /* Gallery */
+    .gallery img {
+      border-radius: 10px;
+      height: 220px;
+      width: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease, box-shadow 0.3s ease;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(135deg, #a67c00, #ffcf33);
+      color: #fff;
+      padding: 70px 20px;
+      text-align: center;
+      border-radius: 15px;
+      margin: 70px auto;
+      width: 90%;
+    }
+    .cta-section a.btn {
+      background: #fff;
+      color: #a67c00;
+      border: none;
+      transition: all 0.3s ease;
+    }
+    .cta-section a.btn:hover {
+      background: #2a1f0f;
+      color: #fff;
+    }
+
+    footer {
+      background: #2a1f0f;
+      color: #cdbb88;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 992px) {
+      .hero { height: 70vh; }
+      .hero h1 { font-size: 2.3rem; }
+      .event-card img { height: 220px; }
+      .gallery img { height: 180px; }
+    }
+
+    @media (max-width: 576px) {
+      .hero { height: 60vh; }
+      .hero h1 { font-size: 1.8rem; }
+      .hero p { font-size: 0.95rem; }
+      .cta-section { margin: 50px auto; padding: 50px 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1 data-aos="fade-down">Royal Theme Engagement</h1>
+      <p data-aos="fade-up" data-aos-delay="200">
+        Experience grandeur like never before — golden hues, chandeliers, royal stage designs, and elegant decor fit for royalty.
+      </p>
+    </div>
+  </section>
+
+  <!-- Engagement Highlights -->
+  <section class="py-5">
+    <div class="container text-center">
+      <h2 class="section-title mb-4" data-aos="fade-up">Royal Engagement Event Highlights</h2>
+      <p class="text-muted mb-5" data-aos="fade-up" data-aos-delay="100">
+        Every detail crafted with a touch of luxury — perfect for your majestic engagement celebration.
+      </p>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4" data-aos="zoom-in">
+          <div class="event-card">
+            <img src="https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?auto=format&fit=crop&w=1200&q=80" alt="Royal Stage Decor">
+            <div class="card-body">
+              <h5>Royal Stage Setup</h5>
+              <p>Elegant gold stage frames with crystal chandeliers and floral arches for your grand moment.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="150">
+          <div class="event-card">
+            <img src="https://static.vecteezy.com/system/resources/previews/030/831/807/non_2x/a-walkway-with-lights-hanging-from-the-ceiling-ai-generated-photo.jpg" alt="Lighting">
+            <div class="card-body">
+              <h5>Royal Lighting</h5>
+              <p>Warm golden lighting and shimmering chandeliers to enhance the regal ambiance of your event.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="250">
+          <div class="event-card">
+            <img src="https://images.unsplash.com/photo-1530023367847-a683933f4172?auto=format&fit=crop&w=1200&q=80" alt="Floral Decor">
+            <div class="card-body">
+              <h5>Floral Arrangements</h5>
+              <p>Roses, orchids, and lilies elegantly crafted to complement the royal aesthetic of the venue.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="py-5 bg-light">
+    <div class="container text-center">
+      <h2 class="section-title mb-4" data-aos="fade-up">Royal Venue Gallery</h2>
+      <p class="text-muted mb-5" data-aos="fade-up" data-aos-delay="100">
+        A glimpse into our most luxurious royal-themed engagement setups.
+      </p>
+
+      <div class="row g-3 gallery">
+        <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQD-MDAYgh4gP3WB25DzDjdPN7ni3MQOwaNGQ&s" class="img-fluid" alt="Royal Gallery 1"></div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="100"><img src="https://png.pngtree.com/thumb_back/fh260/background/20250512/pngtree-exquisite-decor-wedding-venue-image_17283502.jpg" class="img-fluid" alt="Royal Gallery 2"></div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="200"><img src="https://partyslate.imgix.net/companies-cover-image/11965/image-6efb6e26-2579-4111-a269-fd283100fb44.jpg?ixlib=js-2.3.2&w=500" class="img-fluid" alt="Royal Gallery 3"></div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="300"><img src="https://images.zola.com/84f975ce-4b3d-4fb5-b257-05b4cdf33187?w=400&h=268&fit=crop&q=60&fm=webp" class="img-fluid" alt="Royal Gallery 4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" data-aos="zoom-in">
+    <h2>Make Your Engagement a Royal Affair</h2>
+    <p class="mb-4">Book your royal-themed engagement with our curated luxury venues and elite services.</p>
+    <a href="#" class="btn btn-lg fw-semibold" data-bs-toggle="modal" data-bs-target="#bookingModal">
+      Book Now <i class="bi bi-calendar-check ms-2"></i>
+    </a>
+  </section>
+
+  <!-- Booking Modal -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title"><i class="bi bi-pencil-square me-2"></i>Book Your Royal Engagement</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <form id="bookingForm" class="p-3">
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control" placeholder="Enter your full name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" placeholder="+91 98765 43210" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" placeholder="you@example.com" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Event Date</label>
+                <input type="date" class="form-control" required>
+              </div>
+
+              <!-- Royal Location Dropdown -->
+              <div class="col-md-6">
+                <label class="form-label">Preferred Royal Venue</label>
+                <select class="form-select" id="eventLocation" required>
+                  <option value="">Select Royal Venue</option>
+                  <option value="The Grand Palace, Hyderabad">The Grand Palace, Hyderabad</option>
+                  <option value="Golden Aura Banquets, Chennai">Golden Aura Banquets, Chennai</option>
+                  <option value="Royal Crown Resort, Bangalore">Royal Crown Resort, Bangalore</option>
+                  <option value="Imperial Heights, Mumbai">Imperial Heights, Mumbai</option>
+                  <option value="Regal Courtyard, Delhi">Regal Courtyard, Delhi</option>
+                  <option value="Majestic Pearl Hall, Kolkata">Majestic Pearl Hall, Kolkata</option>
+                </select>
+              </div>
+            </div>
+
+            <hr class="my-4">
+
+            <!-- Services -->
+            <h6 class="fw-bold">Select Your Services</h6>
+            <div class="row g-2 mt-2">
+              <div class="col-6 col-md-4">
+                <div class="form-check">
+                  <input class="form-check-input service-check" type="checkbox" value="10000" id="decor">
+                  <label class="form-check-label" for="decor">Venue & Decor (₹10,000)</label>
+                </div>
+              </div>
+              <div class="col-6 col-md-4">
+                <div class="form-check">
+                  <input class="form-check-input service-check" type="checkbox" value="8000" id="makeup">
+                  <label class="form-check-label" for="makeup">Makeup & Styling (₹8,000)</label>
+                </div>
+              </div>
+              <div class="col-6 col-md-4">
+                <div class="form-check">
+                  <input class="form-check-input service-check" type="checkbox" value="7000" id="photo">
+                  <label class="form-check-label" for="photo">Photography (₹7,000)</label>
+                </div>
+              </div>
+              <div class="col-6 col-md-4">
+                <div class="form-check">
+                  <input class="form-check-input service-check" type="checkbox" value="6000" id="catering">
+                  <label class="form-check-label" for="catering">Catering (₹6,000)</label>
+                </div>
+              </div>
+              <div class="col-6 col-md-4">
+                <div class="form-check">
+                  <input class="form-check-input service-check" type="checkbox" value="3000" id="invite">
+                  <label class="form-check-label" for="invite">Invitations (₹3,000)</label>
+                </div>
+              </div>
+              <div class="col-6 col-md-4">
+                <div class="form-check">
+                  <input class="form-check-input service-check" type="checkbox" value="5000" id="music">
+                  <label class="form-check-label" for="music">Music & Entertainment (₹5,000)</label>
+                </div>
+              </div>
+            </div>
+
+            <hr class="my-4">
+
+            <!-- Food Section -->
+            <h6 class="fw-bold">Catering Details</h6>
+            <div class="row g-3 align-items-end">
+              <div class="col-md-6">
+                <label class="form-label">Food Plate Price (₹)</label>
+                <input type="number" class="form-control" id="platePrice" placeholder="Enter price per plate" value="500">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Number of Plates</label>
+                <input type="number" class="form-control" id="plateCount" placeholder="Enter total plates" value="100">
+              </div>
+            </div>
+
+            <hr class="my-4">
+
+            <!-- Total Section -->
+            <div class="text-center">
+              <h5 class="fw-bold">Estimated Total: ₹<span id="totalPrice">0</span></h5>
+              <small class="text-muted">Estimation Price</small>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success w-100 fw-semibold">
+              Submit Booking Request <i class="bi bi-send ms-2"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p class="mb-0">© 2025 Elite Venue Booking | Crafted with ❤️ for your special occasions</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+
+    const serviceCheckboxes = document.querySelectorAll('.service-check');
+    const platePrice = document.getElementById('platePrice');
+    const plateCount = document.getElementById('plateCount');
+    const totalDisplay = document.getElementById('totalPrice');
+
+    function calculateTotal() {
+      let total = 0;
+      serviceCheckboxes.forEach(cb => { if (cb.checked) total += parseInt(cb.value); });
+      const foodTotal = (parseInt(platePrice.value) || 0) * (parseInt(plateCount.value) || 0);
+      total += foodTotal;
+      totalDisplay.textContent = total.toLocaleString();
+    }
+
+    serviceCheckboxes.forEach(cb => cb.addEventListener('change', calculateTotal));
+    platePrice.addEventListener('input', calculateTotal);
+    plateCount.addEventListener('input', calculateTotal);
+
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      calculateTotal();
+      alert("🎉 Your Royal Engagement booking request has been submitted!\nEstimated Total: ₹" + totalDisplay.textContent);
+      const modal = bootstrap.Modal.getInstance(document.getElementById('bookingModal'));
+      modal.hide();
+      this.reset();
+      totalDisplay.textContent = '0';
+    });
+
+    calculateTotal();
+  </script>
+</body>
+</html>

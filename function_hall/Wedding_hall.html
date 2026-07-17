@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Halls Selection | Elite Venues</title>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(to right, #e91e63, #ff4081);
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .header h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+    }
+
+    /* Search Bar */
+    .search-section {
+      background: #fff5f8;
+      padding: 30px 0;
+    }
+
+    .search-bar input, .search-bar select {
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      padding: 10px 15px;
+    }
+
+    .search-bar button {
+      background: #e91e63;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+    }
+
+    .search-bar button:hover {
+      background: #d81b60;
+    }
+
+    /* Venue Cards */
+    .venue-card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .venue-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
+    .venue-card img {
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .venue-info {
+      padding: 20px;
+    }
+
+    .venue-info h5 {
+      font-weight: 600;
+      color: #e91e63;
+    }
+
+    .venue-info p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .venue-info .details i {
+      color: #e91e63;
+      margin-right: 5px;
+    }
+
+    .book-btn {
+      background: #e91e63;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 20px;
+    }
+
+    .book-btn:hover {
+      background: #c2185b;
+    }
+
+    footer {
+      background: #1f1f1f;
+      color: #ccc;
+      text-align: center;
+      padding: 20px 0;
+    }
+      a{
+      text-decoration: none;
+      color:white ;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <section class="header">
+   <a href="functionhall.html"><h1>Find the Perfect Wedding Hall</h1></a> 
+    <p>Browse our handpicked selection of beautiful venues for your dream wedding</p>
+  </section>
+
+  <!-- Search Bar -->
+  <section class="search-section">
+    <div class="container">
+      <form class="row g-3 justify-content-center search-bar">
+        <div class="col-md-3 col-6">
+          <input type="text" class="form-control" placeholder="Search by name...">
+        </div>
+        <div class="col-md-3 col-6">
+          <select class="form-select">
+            <option selected>Location</option>
+            <option>Hyderabad</option>
+            <option>Chennai</option>
+            <option>Bangalore</option>
+            <option>Mumbai</option>
+          </select>
+        </div>
+        <div class="col-md-3 col-6">
+          <select class="form-select">
+            <option selected>Guest Capacity</option>
+            <option>Up to 200</option>
+            <option>200–500</option>
+            <option>500–1000</option>
+            <option>1000+</option>
+          </select>
+        </div>
+        <div class="col-md-2 col-6">
+          <button type="submit" class="btn w-100">Search</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Venue Cards -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- Hall 1 -->
+        <div class="col-md-4">
+          <div class="card venue-card">
+            <img src="https://images.unsplash.com/photo-1529634899830-47f2c7b5d5a3?auto=format&fit=crop&w=900&q=80" alt="Wedding Hall 1">
+            <div class="venue-info">
+              <h5>Royal Grand Palace</h5>
+              <p>Elegant interiors with royal ambience perfect for grand weddings.</p>
+              <div class="details mb-3">
+                <p><i class="bi bi-geo-alt-fill"></i> Hyderabad</p>
+                <p><i class="bi bi-people-fill"></i> 800 Guests</p>
+              </div>
+              <button class="book-btn w-100">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hall 2 -->
+        <div class="col-md-4">
+          <div class="card venue-card">
+            <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=900&q=80" alt="Wedding Hall 2">
+            <div class="venue-info">
+              <h5>Emerald Convention Hall</h5>
+              <p>Modern architecture with customizable decor options.</p>
+              <div class="details mb-3">
+                <p><i class="bi bi-geo-alt-fill"></i> Chennai</p>
+                <p><i class="bi bi-people-fill"></i> 600 Guests</p>
+              </div>
+              <button class="book-btn w-100">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hall 3 -->
+        <div class="col-md-4">
+          <div class="card venue-card">
+            <img src="https://images.unsplash.com/photo-1504805572947-34fad45aed93?auto=format&fit=crop&w=900&q=80" alt="Wedding Hall 3">
+            <div class="venue-info">
+              <h5>Sunset Paradise Lawn</h5>
+              <p>Open-air wedding space with garden views and scenic beauty.</p>
+              <div class="details mb-3">
+                <p><i class="bi bi-geo-alt-fill"></i> Bangalore</p>
+                <p><i class="bi bi-people-fill"></i> 1000 Guests</p>
+              </div>
+              <button class="book-btn w-100">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hall 4 -->
+        <div class="col-md-4">
+          <div class="card venue-card">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" alt="Wedding Hall 4">
+            <div class="venue-info">
+              <h5>Crystal Banquet Hall</h5>
+              <p>Luxurious hall with crystal chandeliers and catering options.</p>
+              <div class="details mb-3">
+                <p><i class="bi bi-geo-alt-fill"></i> Mumbai</p>
+                <p><i class="bi bi-people-fill"></i> 500 Guests</p>
+              </div>
+              <button class="book-btn w-100">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hall 5 -->
+        <div class="col-md-4">
+          <div class="card venue-card">
+            <img src="https://images.unsplash.com/photo-1521335629791-ce4aec67dd47?auto=format&fit=crop&w=900&q=80" alt="Wedding Hall 5">
+            <div class="venue-info">
+              <h5>Lotus Heritage Hall</h5>
+              <p>Blend of traditional and modern design for family-friendly celebrations.</p>
+              <div class="details mb-3">
+                <p><i class="bi bi-geo-alt-fill"></i> Hyderabad</p>
+                <p><i class="bi bi-people-fill"></i> 700 Guests</p>
+              </div>
+              <button class="book-btn w-100">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hall 6 -->
+        <div class="col-md-4">
+          <div class="card venue-card">
+            <img src="https://images.unsplash.com/photo-1555255707-c07966088b7b?auto=format&fit=crop&w=900&q=80" alt="Wedding Hall 6">
+            <div class="venue-info">
+              <h5>Diamond Elite Convention</h5>
+              <p>Premium lighting, luxury seating, and indoor stage setup.</p>
+              <div class="details mb-3">
+                <p><i class="bi bi-geo-alt-fill"></i> Pune</p>
+                <p><i class="bi bi-people-fill"></i> 900 Guests</p>
+              </div>
+              <button class="book-btn w-100">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Elite Venues | Designed with ❤️ using Bootstrap 5</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

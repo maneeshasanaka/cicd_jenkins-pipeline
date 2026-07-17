@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engagement / Ring Ceremony Services</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+    /* Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .navbar-brand {
+      font-weight: 700;
+      color: #d63384;
+    }
+    .nav-link {
+      color: #333 !important;
+      font-weight: 500;
+    }
+    .nav-link:hover {
+      color: #d63384 !important;
+    }
+    /* Hero */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1603573355840-74cb0e4d9ad6?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top:0; left:0; right:0; bottom:0;
+      background: rgba(0,0,0,0.5);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin: 15px 0;
+    }
+    .btn-hero {
+      background: #fff;
+      color: #d63384;
+      font-weight: 600;
+      border-radius: 50px;
+      padding: 12px 30px;
+      transition: 0.3s;
+    }
+    .btn-hero:hover {
+      background: #d63384;
+      color: #fff;
+    }
+
+    /* Sections */
+    section {
+      padding: 80px 0;
+    }
+
+    /* Cards */
+    .service-card {
+      border-radius: 15px;
+      border: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    }
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    .service-card i {
+      font-size: 40px;
+      color: #d63384;
+      margin-bottom: 15px;
+    }
+
+    /* Gallery */
+    .gallery img {
+      border-radius: 15px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    /* Testimonials */
+    .testimonial-card {
+      border-radius: 15px;
+      padding: 25px;
+      background: #fff;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    /* Contact Form */
+    .contact-form .form-control {
+      border-radius: 30px;
+      padding: 12px 20px;
+      margin-bottom: 15px;
+    }
+    .contact-form button {
+      border-radius: 30px;
+      padding: 12px 40px;
+      font-weight: 600;
+      background: #d63384;
+      color: #fff;
+      border: none;
+      transition: 0.3s;
+    }
+    .contact-form button:hover {
+      background: #a71d57;
+    }
+
+    /* Footer */
+    footer {
+      background: #222;
+      color: #bbb;
+      text-align: center;
+      padding: 25px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="weddingfunction.html">💍 Engagement Services</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navmenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Elegant Engagement / Ring Ceremony Services</h1>
+      <p>Make your special day unforgettable with premium decoration, makeup, photography, and catering services.</p>
+      <a href="#contact" class="btn btn-hero">Book Now</a>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-5">Our Engagement Services</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card service-card p-4 h-100">
+            <i class="bi bi-house-door-fill"></i>
+            <h5>Venue & Decor</h5>
+            <p>Elegant halls or outdoor venues with theme-based decor, flowers, lighting, and stage setup.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card service-card p-4 h-100">
+            <i class="bi bi-brush-fill"></i>
+            <h5>Makeup & Hairstyling</h5>
+            <p>Professional bridal and groom makeup, hairstyling, and touch-ups to look flawless.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card service-card p-4 h-100">
+            <i class="bi bi-person-badge-fill"></i>
+            <h5>Dress & Accessories</h5>
+            <p>Designer dresses, traditional attire, jewelry, and accessories coordinated with themes.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card service-card p-4 h-100">
+            <i class="bi bi-camera-fill"></i>
+            <h5>Photography & Videography</h5>
+            <p>Candid and posed photos, cinematic videos, drone shots, and photo booths for guests.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card service-card p-4 h-100">
+            <i class="bi bi-cup-straw"></i>
+            <h5>Catering & Drinks</h5>
+            <p>Welcome drinks, snacks, buffet, custom cakes, desserts, and beverages for all guests.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card service-card p-4 h-100">
+            <i class="bi bi-music-note-list"></i>
+            <h5>Entertainment</h5>
+            <p>Live music, DJ, dance performances, games, and interactive activities for a lively atmosphere.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="gallery bg-light">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-5">Gallery</h2>
+      <div class="row g-3">
+        <div class="col-md-4 col-6"><img src="https://images.unsplash.com/photo-1603573355840-74cb0e4d9ad6?auto=format&fit=crop&w=800&q=80" class="img-fluid" alt="Engagement 1"></div>
+        <div class="col-md-4 col-6"><img src="https://images.unsplash.com/photo-1549893074-77f843f5b53f?auto=format&fit=crop&w=800&q=80" class="img-fluid" alt="Engagement 2"></div>
+        <div class="col-md-4 col-6"><img src="https://images.unsplash.com/photo-1559628237-8e6eb11c6ebd?auto=format&fit=crop&w=800&q=80" class="img-fluid" alt="Engagement 3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-5">Client Testimonials</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="testimonial-card">
+            <p>"Their decoration and makeup team made our engagement perfect and stress-free!"</p>
+            <h6 class="mt-3">— Priya & Rohan</h6>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial-card">
+            <p>"Excellent catering, photography, and entertainment. Truly unforgettable experience."</p>
+            <h6 class="mt-3">— Sneha & Aman</h6>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial-card">
+            <p>"Highly professional event planning, decoration, and personalized services. Loved it!"</p>
+            <h6 class="mt-3">— Anjali & Karan</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="bg-light">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">Book Your Engagement Ceremony</h2>
+        <p>Get in touch to plan your dream engagement ceremony with full-service support.</p>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <form class="contact-form">
+            <input type="text" class="form-control" placeholder="Your Name" required>
+            <input type="email" class="form-control" placeholder="Your Email" required>
+            <input type="tel" class="form-control" placeholder="Your Phone" required>
+            <textarea class="form-control" rows="4" placeholder="Event Details" required></textarea>
+            <div class="text-center">
+              <button type="submit">Send Inquiry</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Engagement Services | Designed for Memorable Ceremonies 💍</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

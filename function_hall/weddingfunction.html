@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Royal Wedding Hall — Celebrate Your Big Day</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .nav-link {
+      color: #333 !important;
+      font-weight: 500;
+    }
+    .nav-link:hover {
+      color: #d63384 !important;
+    }
+    .navbar-brand {
+      font-weight: 700;
+      color: #d63384;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(rgba(214,51,132,0.6), rgba(255,183,77,0.6)),
+                  url('https://images.unsplash.com/photo-1524253482453-3fed8d2fe12b?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      position: relative;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    }
+    .hero p {
+      font-size: 1.3rem;
+      margin-top: 1rem;
+    }
+    .btn-book {
+      background: #fff;
+      color: #d63384;
+      border-radius: 50px;
+      padding: 12px 32px;
+      font-weight: 600;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+    .btn-book:hover {
+      background: #d63384;
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(214,51,132,0.6);
+    }
+
+    /* Sections */
+    section {
+      padding: 80px 0;
+    }
+
+    /* About */
+    #about img {
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    /* Functions & Services Cards */
+    .card {
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+    }
+    .card i {
+      font-size: 40px;
+      color: #d63384;
+      margin-bottom: 15px;
+    }
+
+    /* Gallery */
+    .gallery img {
+      border-radius: 15px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    /* Testimonials */
+    .testimonial {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    /* Contact */
+    #contact .form-control {
+      border-radius: 30px;
+      border: 1px solid #ddd;
+      padding: 12px 20px;
+    }
+    #contact button {
+      background: #d63384;
+      color: #fff;
+      border-radius: 30px;
+      padding: 12px 32px;
+      border: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    #contact button:hover {
+      background: #fff;
+      color: #d63384;
+      box-shadow: 0 4px 15px rgba(214,51,132,0.4);
+    }
+
+    /* Footer */
+    footer {
+      background: #222;
+      color: #aaa;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    /* Responsive */
+    @media(max-width:768px){
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+    }
+    a{
+        text-decoration: none;
+        color: black;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="functionhall.html">💍 Royal Wedding Hall</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="#functions" class="nav-link">Wedding Functions</a></li>
+          <li class="nav-item"><a href="#services" class="nav-link">Services</a></li>
+          <li class="nav-item"><a href="#gallery" class="nav-link">Gallery</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Celebrate Your Dream Wedding in Style</h1>
+      <p>From Mehendi to Reception, we make every moment unforgettable at Royal Wedding Hall.</p>
+      <a href="#contact" class="btn btn-book">Book Your Wedding</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-md-6">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80" alt="Wedding Hall" class="img-fluid">
+        </div>
+        <div class="col-md-6">
+          <h2>About Royal Wedding Hall</h2>
+          <p>Royal Wedding Hall provides a luxurious venue for your wedding celebrations, offering modern facilities, stunning decor, and professional services to make your big day stress-free and memorable.</p>
+          <ul>
+            <li>Spacious banquet halls with elegant decor</li>
+            <li>Customizable themes for every function</li>
+            <li>Dedicated wedding management team</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wedding Functions -->
+  <section id="functions" class="bg-light">
+    <div class="container text-center">
+      <h2 class="mb-5">Wedding Functions</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card p-4 h-100">
+            <i class="bi bi-gem"></i>
+           <a href="eangagement_ring.html"><h5>Engagement / Ring Ceremony</h5></a> 
+            <p>Celebrate the formal engagement with elegant decor, catering, photography, and entertainment.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 h-100">
+            <i class="bi bi-brush"></i>
+            <h5>Mehendi</h5>
+            <p>Colorful celebrations with henna artists, floral decor, music, and light snacks for guests.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 h-100">
+            <i class="bi bi-music-note-beamed"></i>
+            <h5>Sangeet</h5>
+            <p>Dance and music night with professional lighting, stage setup, choreography support, and catering.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 h-100">
+            <i class="bi bi-sun"></i>
+            <h5>Haldi</h5>
+            <p>Traditional rituals with minimalistic decor, snacks, and photography coverage.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 h-100">
+            <i class="bi bi-heart-fill"></i>
+            <h5>Wedding Ceremony</h5>
+            <p>Mandap setup, seating arrangements, priest coordination, catering, and full photography services.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 h-100">
+            <i class="bi bi-people-fill"></i>
+            <h5>Reception</h5>
+            <p>Grand celebration with buffet, live entertainment, decor, guest management, and photography.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container text-center">
+      <h2 class="mb-5">Our Wedding Services</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card p-4 h-100">
+            <i class="bi bi-card-image"></i>
+            <h5>Venue & Decor</h5>
+            <p>Thematic decoration, mandap, lighting, and lounge setup for all wedding functions.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 h-100">
+            <i class="bi bi-cup-straw"></i>
+            <h5>Catering & Cake</h5>
+            <p>Multi-cuisine buffet, snacks, drinks, and custom-designed wedding cakes.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 h-100">
+            <i class="bi bi-camera-video-fill"></i>
+            <h5>Photography & Videography</h5>
+            <p>Candid and professional coverage of every function, including drone and cinematic videos.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 h-100">
+            <i class="bi bi-people"></i>
+            <h5>Guest Management</h5>
+            <p>Seating arrangements, invitations, parking, and accommodation assistance.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 h-100">
+            <i class="bi bi-music-note-list"></i>
+            <h5>Entertainment</h5>
+            <p>DJ, live band, performers, and stage management for all celebrations.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 h-100">
+            <i class="bi bi-person-badge-fill"></i>
+            <h5>Event Coordination</h5>
+            <p>Professional planning, vendor management, and timeline coordination for stress-free events.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="gallery bg-light">
+    <div class="container text-center">
+      <h2 class="mb-5">Our Gallery</h2>
+      <div class="row g-3">
+        <div class="col-md-4 col-6"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80" class="img-fluid" alt="Gallery 1"></div>
+        <div class="col-md-4 col-6"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80" class="img-fluid" alt="Gallery 2"></div>
+        <div class="col-md-4 col-6"><img src="https://images.unsplash.com/photo-1525286116112-b59af11adad1?auto=format&fit=crop&w=800&q=80" class="img-fluid" alt="Gallery 3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2>Book Your Wedding</h2>
+        <p>Contact us to plan your dream wedding at Royal Wedding Hall.</p>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <form class="row g-3">
+            <div class="col-md-6">
+              <input type="text" class="form-control" placeholder="Your Name" required>
+            </div>
+            <div class="col-md-6">
+              <input type="email" class="form-control" placeholder="Your Email" required>
+            </div>
+            <div class="col-md-6">
+              <input type="text" class="form-control" placeholder="Phone Number" required>
+            </div>
+            <div class="col-md-6">
+              <input type="date" class="form-control" required>
+            </div>
+            <div class="col-12">
+              <textarea class="form-control" rows="4" placeholder="Event Details"></textarea>
+            </div>
+            <div class="col-12 text-center">
+              <button type="submit">Send Enquiry</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Royal Wedding Hall | Designed with 💖 Bootstrap 5</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

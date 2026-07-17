@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elite Corporate Event Hall</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    /* Navbar */
+    .navbar { background: rgba(255, 255, 255, 0.95); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+
+    /* Hero Section */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      height: 90vh; color: #fff; display: flex; align-items: center; justify-content: center; text-align: center; position: relative;
+    }
+    .hero::after { content: ""; position: absolute; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.55); }
+    .hero-content { position: relative; z-index:1; }
+    .hero h1 { font-size: 3rem; font-weight: bold; letter-spacing: 1px; }
+    .hero p { font-size: 1.2rem; margin-bottom: 20px; }
+
+    /* Sections */
+    section { padding: 80px 0; }
+
+    /* About */
+    .about img { border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.15); }
+
+    /* Services */
+    .service-card { transition: 0.3s; }
+    .service-card:hover { transform: translateY(-10px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+
+    /* Gallery Cards */
+    .gallery-card { border-radius: 10px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+    .gallery-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+    .gallery-card img { width: 100%; height: 220px; object-fit: cover; }
+    .gallery-card .card-body h5 { font-weight: 700; }
+    .gallery-card .card-body p { font-size: 0.95rem; color: #555; }
+
+    /* Testimonials */
+    .testimonial { background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+
+    /* Contact */
+    form .form-control { border-radius: 8px; }
+
+    /* Footer */
+    footer { background: #222; color: #bbb; text-align: center; padding: 25px 0; }
+      a{
+      text-decoration: none;
+      color:black ;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-dark" href="functionhall.html">🏢 Elite Event Hall</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a href="#about" class="nav-link text-dark">About</a></li>
+          <li class="nav-item"><a href="#services" class="nav-link text-dark">Services</a></li>
+          <li class="nav-item"><a href="#gallery" class="nav-link text-dark">Gallery</a></li>
+          <li class="nav-item"><a href="#testimonials" class="nav-link text-dark">Testimonials</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link text-dark">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Professional Corporate Events Made Memorable</h1>
+      <p>Host conferences, seminars, and business gatherings at Elite Event Hall — where excellence meets elegance.</p>
+      <a href="functionhall.html" class="btn btn-light btn-lg">Book Now</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-md-6">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80" alt="Corporate Event Hall" class="img-fluid">
+        </div>
+        <div class="col-md-6">
+          <h2>About Our Venue</h2>
+          <p>Elite Corporate Event Hall provides a sophisticated environment for business gatherings, offering premium facilities for corporate events, product launches, training sessions, and networking evenings.</p>
+          <ul>
+            <li>Modern conference halls with premium A/V systems</li>
+            <li>Custom seating and catering arrangements</li>
+            <li>Dedicated event management team</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="bg-light">
+    <div class="container text-center">
+      <h2 class="mb-5">Our Event Services</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card p-4 service-card h-100">
+            <i class="bi bi-easel-fill display-5 text-primary mb-3"></i>
+            <h5>Conference Setup</h5>
+            <p>State-of-the-art projectors, screens, and seating for a seamless professional experience.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 service-card h-100">
+            <i class="bi bi-people-fill display-5 text-primary mb-3"></i>
+            <h5>Corporate Parties</h5>
+            <p>Celebrate company milestones and festive occasions in style with customizable themes.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 service-card h-100">
+            <i class="bi bi-broadcast display-5 text-primary mb-3"></i>
+            <h5>Product Launches</h5>
+            <p>Showcase your latest innovations with our stunning lighting, sound, and stage setup.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery as Cards -->
+  <section id="gallery">
+    <div class="container text-center">
+      <h2 class="mb-5">Our Event Gallery</h2>
+      <div class="row g-4">
+        <!-- Card 1 -->
+        <div class="col-md-4 col-sm-6">
+          <div class="card gallery-card">
+            <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=800&q=80" alt="Conference">
+            <div class="card-body">
+              <h5>Corporate Conference</h5>
+              <p>Professional setup for seamless business conferences and workshops.</p>
+              <a href="#contact" class="btn btn-outline-primary btn-sm">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="col-md-4 col-sm-6">
+          <div class="card gallery-card">
+            <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&q=80" alt="Product Launch">
+            <div class="card-body">
+              <h5>Product Launch Event</h5>
+              <p>Elegant lighting and stage setup to showcase your products professionally.</p>
+              <a href="#contact" class="btn btn-outline-primary btn-sm">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="col-md-4 col-sm-6">
+          <div class="card gallery-card">
+            <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80" alt="Corporate Party">
+            <div class="card-body">
+              <h5>Corporate Party</h5>
+              <p>Celebrate company milestones with style and professionalism.</p>
+              <a href="#contact" class="btn btn-outline-primary btn-sm">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="col-md-4 col-sm-6">
+          <div class="card gallery-card">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" alt="Seminar">
+            <div class="card-body">
+              <h5>Business Seminar</h5>
+              <p>Perfect environment for training sessions and knowledge sharing events.</p>
+              <a href="#contact" class="btn btn-outline-primary btn-sm">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <!-- Card 5 -->
+        <div class="col-md-4 col-sm-6">
+          <div class="card gallery-card">
+            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80" alt="Networking Event">
+            <div class="card-body">
+              <h5>Networking Event</h5>
+              <p>Spacious halls to host professional networking and meetups efficiently.</p>
+              <a href="#contact" class="btn btn-outline-primary btn-sm">Book Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="bg-light">
+    <div class="container text-center">
+      <h2 class="mb-5">Client Feedback</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="testimonial">
+            <p>"The perfect venue for our annual conference. The A/V quality and service were outstanding!"</p>
+            <h6 class="mt-3">— Microsoft India</h6>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial">
+            <p>"Elite Event Hall made our product launch unforgettable. The decor and sound system were top-notch."</p>
+            <h6 class="mt-3">— TechNova Pvt Ltd</h6>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial">
+            <p>"Impeccable management and hospitality. Highly recommended for professional gatherings!"</p>
+            <h6 class="mt-3">— Deloitte Events Team</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2>Book Your Corporate Event</h2>
+        <p>Contact us to plan your next successful business event at Elite Hall.</p>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <form class="row g-3">
+            <div class="col-md-6">
+              <input type="text" class="form-control" placeholder="Your Name" required>
+            </div>
+            <div class="col-md-6">
+              <input type="email" class="form-control" placeholder="Your Email" required>
+            </div>
+            <div class="col-md-6">
+              <input type="text" class="form-control" placeholder="Company Name" required>
+            </div>
+            <div class="col-md-6">
+              <input type="date" class="form-control" required>
+            </div>
+            <div class="col-12">
+              <textarea class="form-control" rows="4" placeholder="Event Details"></textarea>
+            </div>
+            <div class="col-12 text-center">
+              <button type="submit" class="btn btn-primary px-5 py-2">Send Enquiry</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Elite Corporate Event Hall | Designed with 💼 Bootstrap 5</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
